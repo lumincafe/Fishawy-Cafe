@@ -99,17 +99,13 @@ export default function CoffeePour({ variant }: { variant: PourVariant }) {
         transition={{ ...base, times: [0, 0.17, 0.19, 0.56, 0.6, 1] }}
       >
         {[-34, -18, 16, 32].map((dx, i) => (
-          <motion.circle
-            key={dx} r="3.5" fill={liquid} cx={200}
-            animate={{ cx: [200, 200 + dx], cy: [surfaceY, surfaceY - 38, surfaceY + 4], opacity: [1, 1, 0] }}
-            transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.18, ease: "easeOut" }}
+          <circle
+            key={dx} r="3.5" fill={liquid} cx={200} cy={surfaceY}
+            className="drop"
+            style={{ ["--dx" as string]: `${dx}px`, animationDelay: `${i * 0.18}s` }}
           />
         ))}
-        <motion.ellipse
-          cx="200" cy={surfaceY} rx="14" ry="4" fill="none" stroke={liquid} strokeWidth="2"
-          animate={{ rx: [10, 46], ry: [3, 10], opacity: [0.8, 0] }}
-          transition={{ duration: 1.1, repeat: Infinity, ease: "easeOut" }}
-        />
+        <ellipse cx="200" cy={surfaceY} rx="14" ry="4" fill="none" stroke={liquid} strokeWidth="2" className="ripple" />
       </motion.g>
 
       {/* steam */}
@@ -119,12 +115,12 @@ export default function CoffeePour({ variant }: { variant: PourVariant }) {
         transition={{ ...base, times: [0, 0.6, 0.68, 1] }}
       >
         {[-26, 0, 26].map((dx, i) => (
-          <motion.path
+          <path
             key={dx}
             d={`M${200 + dx} ${surfaceY - 14} q -12 -20 0 -40 t 0 -40`}
             fill="none" stroke="#C9A15B" strokeWidth="4" strokeLinecap="round"
-            animate={{ y: [0, -34], opacity: [0, 0.75, 0] }}
-            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.6, ease: "easeOut" }}
+            className="steam"
+            style={{ animationDelay: `${i * 0.6}s` }}
           />
         ))}
       </motion.g>

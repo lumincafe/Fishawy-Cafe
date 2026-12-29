@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { isMobileScreen, useOnScreen } from "../perf";
 
 const SPOTS = [
   { l: "6%", t: "12%", s: 34, d: 18 }, { l: "90%", t: "18%", s: 26, d: 24 },
@@ -6,27 +6,25 @@ const SPOTS = [
   { l: "48%", t: "8%", s: 18, d: 22 }, { l: "52%", t: "90%", s: 24, d: 26 },
 ];
 
-/** نجوم ثمانية صغيرة بتدور وتطفو ببطء في الخلفية */
+/** نجوم ثمانية صغيرة بتدور وتطفو (CSS فقط، وبتختفي على الموبايل عشان الأداء) */
 export default function FloatingStars({ className = "" }: { className?: string }) {
+  const [ref, visible] = useOnScreen<HTMLDivElement>();
+  if (isMobileScreen()) return null;
   return (
-    <div className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`} aria-hidden="true">
+    <div ref={ref} className={`absolute inset-0 overflow-hidden pointer-events-none ${visible ? "" : "anim-paused"} ${className}`} aria-hidden="true">
       {SPOTS.map((p, i) => (
-        <motion.svg
-          key={i}
-          viewBox="-14 -14 28 28"
-          className="absolute"
-          style={{ left: p.l, top: p.t, width: p.s, height: p.s }}
-          fill="none" stroke="#C9A15B" strokeWidth="1.2" strokeOpacity="0.55"
-          animate={{ rotate: i % 2 ? -360 : 360, y: [0, -18, 0] }}
-          transition={{
-            rotate: { duration: p.d * 2, repeat: Infinity, ease: "linear" },
-            y: { duration: p.d / 2, repeat: Infinity, ease: "easeInOut" },
-          }}
-        >
-          <rect x="-8" y="-8" width="16" height="16" />
-          <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" />
-          <circle r="1.6" fill="#C9A15B" stroke="none" />
-        </motion.svg>
+        <div key={i} className="fs-float absolute" style={{ left: p.l, top: p.t, width: p.s, height: p.s, ["--d" as string]: `${p.d / 2}s` }}>
+          <svg
+            viewBox="-14 -14 28 28"
+            className="fs-spin w-full h-full"
+            style={{ ["--d" as string]: `${p.d * 2}s`, animationDirection: i % 2 ? "reverse" : "normal" }}
+            fill="none" stroke="#C9A15B" strokeWidth="1.2" strokeOpacity="0.55"
+          >
+            <rect x="-8" y="-8" width="16" height="16" />
+            <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" />
+            <circle r="1.6" fill="#C9A15B" stroke="none" />
+          </svg>
+        </div>
       ))}
     </div>
   );

@@ -19,7 +19,7 @@ export default function Menu() {
     <div className="relative w-full min-h-screen overflow-hidden bg-gray-50 dark:bg-neutral-900">
       {/*  Hero Section */}
       <motion.div
-        className="relative w-full h-[75vh] overflow-hidden"
+        className="relative w-full h-[46vh] md:h-[75vh] overflow-hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: ["easeOut"] }}
@@ -41,7 +41,7 @@ export default function Menu() {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.5, ease: ["easeOut"] }}
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl md:text-8xl font-bold text-gray-100 drop-shadow-lg text-center ${
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl sm:text-6xl md:text-8xl font-bold text-gray-100 drop-shadow-lg text-center ${
             isArabic ? "aref-ruqaa-regular" : "tangerine-regular"
           }`}
         >
@@ -54,7 +54,7 @@ export default function Menu() {
             initial={{opacity : 0 , y : 80}}
             whileInView={{opacity : 1 , y : 0}}
             transition={{duration : 1.2 , ease : ["easeInOut"]}}
-            viewport={{once : true , amount : 0.3}}
+            viewport={{once : true , amount: "some"}}
             className="w-full px-4 lg:px-20 py-20 flex flex-col lg:flex-row gap-3 flex-wrap cursor-pointer justify-center items-center bg-gradient-to-b from-red-50 dark:from-neutral-900 via-white dark:via-neutral-800 to-red-100 dark:to-neutral-900 "
           >
             {/* map on categories */}
@@ -74,7 +74,7 @@ export default function Menu() {
         initial={{ opacity: 0, y: 80 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: ["easeOut"] }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: "some" }}
         className="relative w-full px-4 lg:px-20 py-20 flex justify-center items-center bg-gradient-to-b from-red-50 dark:from-neutral-900 via-white dark:via-neutral-800 to-red-100 dark:to-neutral-900"
       >
         <div className="relative w-full max-w-6xl p-10 lg:p-16 bg-[#F2E6D0] dark:bg-neutral-800 rounded-3xl shadow-2xl flex justify-center items-center">

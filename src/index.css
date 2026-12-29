@@ -147,3 +147,27 @@ html.dark { scrollbar-color: #C9A15B #2A1810; }
 .dark ::-webkit-scrollbar-track { background: #2A1810; }
 ::-webkit-scrollbar-thumb { background: #C9A15B; border-radius: 8px; border: 2px solid #F2E6D0; }
 .dark ::-webkit-scrollbar-thumb { border-color: #2A1810; }
+
+/* ===== أنيميشن CSS خفيف (بيشتغل على كارت الشاشة) ===== */
+.anim-paused, .anim-paused * { animation-play-state: paused !important; }
+@keyframes aurora-a { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(90px,60px,0); } }
+@keyframes aurora-b { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-80px,-50px,0); } }
+.aurora-blob { will-change: transform; }
+.aurora-a { animation: aurora-a 26s ease-in-out infinite; }
+.aurora-b { animation: aurora-b 30s ease-in-out infinite; }
+@keyframes fs-float { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-18px,0); } }
+@keyframes fs-spin { to { transform: rotate(360deg); } }
+.fs-float { animation: fs-float var(--d,10s) ease-in-out infinite; }
+.fs-spin { animation: fs-spin var(--d,40s) linear infinite; }
+@keyframes marquee { to { transform: translate3d(-50%,0,0); } }
+.marquee-track { animation: marquee 45s linear infinite; will-change: transform; }
+@keyframes steam-rise { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: .75; } 100% { transform: translateY(-34px); opacity: 0; } }
+.steam { animation: steam-rise 2.4s ease-out infinite; }
+@keyframes drop-pop { 0% { transform: translate(0,0); opacity: 1; } 50% { transform: translate(calc(var(--dx) * .6), -38px); opacity: 1; } 100% { transform: translate(var(--dx), 4px); opacity: 0; } }
+.drop { animation: drop-pop .9s ease-out infinite; }
+@keyframes ripple { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 1.1s ease-out infinite; }
+@media (max-width: 767px) { .grain { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob, .fs-float, .fs-spin, .marquee-track, .steam, .drop, .ripple { animation: none !important; }
+}

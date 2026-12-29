@@ -15,7 +15,7 @@ export default function DiscoverSection() {
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       className="relative w-full bg-gradient-to-b from-amber-50 dark:from-neutral-900 to-amber-100 dark:to-neutral-800 min-h-[120vh] lg:min-h-[90vh] flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-24 px-6 lg:px-24 py-20 overflow-hidden"
     >
       <AuroraBg />

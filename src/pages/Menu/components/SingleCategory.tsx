@@ -18,7 +18,7 @@ export default function SingleCategory() {
     <div className="relative w-full min-h-screen overflow-hidden bg-gray-50 dark:bg-neutral-900">
       {/* Hero Section */}
       <motion.div
-        className="relative w-full h-[75vh] overflow-hidden"
+        className="relative w-full h-[46vh] md:h-[75vh] overflow-hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: ["easeOut"] }}
@@ -40,7 +40,7 @@ export default function SingleCategory() {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.5, ease: ["easeOut"] }}
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl md:text-8xl font-bold text-gray-100 drop-shadow-lg text-center ${
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl sm:text-6xl md:text-8xl font-bold text-gray-100 drop-shadow-lg text-center ${
             isArabic ? "aref-ruqaa-regular" : "tangerine-regular"
           }`}
         >
@@ -52,7 +52,7 @@ export default function SingleCategory() {
         animate={{ opacity: 1, y: 0 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: ["easeInOut"] }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: "some" }}
         className="w-full px-8 lg:px-28 py-20 flex flex-col lg:flex-row gap-8  flex-wrap justify-between items-center bg-gradient-to-b from-red-50 dark:from-neutral-900 via-white dark:via-neutral-800 to-red-100 dark:to-neutral-900"
       >
         {category.products.map((product) => (

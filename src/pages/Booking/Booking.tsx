@@ -75,7 +75,7 @@ export default function Booking() {
       <motion.div
         initial={{ opacity: 0, scale: 0.5 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: "some" }}
         transition={{ duration: 1.2, ease: ["easeInOut"] }}
         className="w-full px-5 flex flex-col justify-center items-center bg-gradient-to-b from-amber-50 dark:from-neutral-900 to-amber-100 py-20 dark:to-neutral-800"
       >

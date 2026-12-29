@@ -12,7 +12,7 @@ export default function SellerCard({ imgSrc, text01 }: Props) {
   const { t, i18n } = useTranslation();
   const isArabic: boolean = i18n.language === "ar";
   const cardRef = useRef<HTMLDivElement>(null);
-  const seen = useInView(cardRef, { once: true, amount: 0.2 });
+  const seen = useInView(cardRef, { once: true, amount: "some" });
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [7, -7]), { stiffness: 150, damping: 18 });

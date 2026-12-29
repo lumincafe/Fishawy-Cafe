@@ -12,7 +12,7 @@ export default function BookingHero() {
     <div className="w-full relative bg-gray-100">
       {/* Hero Section */}
       <motion.div
-        className="w-full h-[80vh] relative overflow-hidden"
+        className="w-full h-[46vh] md:h-[80vh] relative overflow-hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: ["easeInOut"] }}

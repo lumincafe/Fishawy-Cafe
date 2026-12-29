@@ -6,6 +6,7 @@ export default function GoldDust({ count = 36, className = "" }: { count?: numbe
   useEffect(() => {
     const c = ref.current;
     if (!c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.innerWidth < 768) return;
     const ctx = c.getContext("2d");
     if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);

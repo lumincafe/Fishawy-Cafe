@@ -28,7 +28,7 @@ export default function TopSeller() {
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       className="w-full min-h-[120vh] bg-gradient-to-b from-amber-100 dark:from-neutral-800 to-amber-200 dark:to-neutral-900 flex flex-col justify-center items-center gap-16 py-20 px-4 lg:px-24 overflow-hidden relative"
     >
       <AuroraBg />

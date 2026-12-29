@@ -13,7 +13,7 @@ export default function RevealText({
   inView?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.4 });
+  const seen = useInView(ref, { once: true, amount: "some" });
   const show = inView ? seen : true;
   return (
     <span ref={ref} aria-label={text}>

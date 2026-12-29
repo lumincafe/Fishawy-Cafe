@@ -18,7 +18,7 @@ export default function About() {
     <div className="w-full relative min-h-[200vh] bg-gray-50 dark:bg-neutral-900">
       {/* hero section */}
       <motion.div
-        className="relative w-full h-[75vh] overflow-hidden"
+        className="relative w-full h-[46vh] md:h-[75vh] overflow-hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: ["easeIn"] }}
@@ -40,7 +40,7 @@ export default function About() {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.5, ease: ["easeInOut"] }}
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl md:text-8xl font-bold text-gray-100 drop-shadow-lg text-center ${
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl sm:text-6xl md:text-8xl font-bold text-gray-100 drop-shadow-lg text-center ${
             isArabic ? "aref-ruqaa-regular" : "tangerine-regular"
           }`}
         >
@@ -54,7 +54,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 1.2, ease: ["easeInOut"] }}
           className="w-full flex flex-col lg:flex-row gap-10 items-center justify-between h-full border-4 border-white dark:border-neutral-700 bg-gray-50 dark:bg-neutral-800 rounded-3xl shadow-2xl py-4 px-5 hover:shadow-none duration-150"
         >
@@ -62,7 +62,7 @@ export default function About() {
             <motion.h2
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 1.2, delay: 0.5, ease: ["easeInOut"] }}
               className="text-gray-800 dark:text-gray-100"
             >
@@ -71,7 +71,7 @@ export default function About() {
             <motion.h2
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 1.2, delay: 0.5, ease: ["easeInOut"] }}
               className=" text-gray-800 dark:text-gray-100"
             >
@@ -80,7 +80,7 @@ export default function About() {
             <motion.h2
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 1.2, delay: 0.5, ease: ["easeInOut"] }}
               className=" text-gray-800 dark:text-gray-100"
             >
@@ -108,7 +108,7 @@ export default function About() {
             className="w-full min-w-1/2 lg:w-1/2 min-h-[50vh] rounded-3xl overflow-hidden border-8 border-white shadow-2xl hover:shadow-none transition-all duration-150 dark:border-neutral-700 dark:shadow-[0_0_25px_rgba(218,182,123,0.15)] dark:hover:shadow-[0_0_40px_rgba(218,182,123,0.4)]"
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{
               duration: 3,
               delay : 0.5,
@@ -118,10 +118,15 @@ export default function About() {
           >
             <video
               className="w-full h-[50vh] cursor-pointer"
-              autoPlay
+              ref={(el) => {
+                if (!el || (el as HTMLVideoElement & { _io?: boolean })._io) return;
+                (el as HTMLVideoElement & { _io?: boolean })._io = true;
+                new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause())).observe(el);
+              }}
               loop
               muted
               playsInline
+              preload="none"
               src={images.about_vid1}
             />
           </motion.div>

@@ -18,7 +18,7 @@ export default function Contact() {
     <div className="w-full min-h-screen relative bg-gray-100 dark:bg-neutral-900">
       {/* Hero section */}
       <motion.div
-        className="w-full h-[80vh] relative overflow-hidden"
+        className="w-full h-[46vh] md:h-[80vh] relative overflow-hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: ["easeInOut"] }}
@@ -51,7 +51,7 @@ export default function Contact() {
           className="w-full min-h-[40vh] gap-8  bg-gradient-to-b from-amber-50 dark:from-neutral-800 to-amber-100 dark:to-neutral-900 flex flex-col justify-center items-center rounded-3xl shadow-2xl hover:shadow-none duration-150 px-3.5 lg:px-8 py-8"
           initial={{ opacity: 0, scale: 0.5 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{ duration: 1.2, ease: ["easeIn"] }}
         >
           {/* phone number */}

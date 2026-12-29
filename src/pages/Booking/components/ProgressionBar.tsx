@@ -8,7 +8,7 @@ export default function ProgressionBar({step , stepTitles} : Props) {
     <motion.div
       initial={{ scale: 0.5, opacity: 0 }}
       whileInView={{ scale: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 2, ease: ["easeInOut"] }}
       className="w-full lg:w-1/2 mb-6 bg-amber-100 p-3 dark:bg-neutral-800 rounded-3xl shadow-2xl hover:shadow-none duration-150 transition-all"
     >

@@ -1,7 +1,6 @@
 import logo from "./images/logo.png"; // done
 import logoLight from "./images/logo-light.png";
 import fishawySign from "./images/fishawy_sign.webp";
-import fishawy from "./images/fishawy.png";
 import hero from "./images/hero.webp"; // done
 import heroIcon from "./images/hero-icon.png"; // done
 import discover from "./images/discover.webp"; // done
@@ -141,7 +140,6 @@ export const images = {
   logo,
   logoLight,
   fishawySign,
-  fishawy,
   hero,
   heroIcon,
   discover,

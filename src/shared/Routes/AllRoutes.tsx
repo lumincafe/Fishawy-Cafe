@@ -59,8 +59,12 @@ function AnimatedRoutes() {
 
   // تحميل مسبق لباقي الصفحات عشان الانتقال ما يتأخرش
   useEffect(() => {
-    const id = window.setTimeout(() => Object.values(loaders).forEach((l) => l()), 1500);
-    return () => window.clearTimeout(id);
+    const run = () => Object.values(loaders).forEach((l) => l());
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const id = ric ? ric(run, { timeout: 4000 }) : window.setTimeout(run, 2500);
+    return () => {
+      if (!ric) window.clearTimeout(id);
+    };
   }, []);
 
   return (

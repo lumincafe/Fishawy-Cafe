@@ -16,7 +16,7 @@ export default function ProductsSlider() {
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       className="relative w-full min-h-[80vh] bg-gradient-to-b from-amber-50 dark:from-neutral-800 to-amber-100 dark:to-neutral-900 py-16 flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Title */}

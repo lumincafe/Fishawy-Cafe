@@ -9,6 +9,7 @@ import menu_hero from "./images/menu_hero.webp"; // done
 import aboutHeader from "./images/aboutHeader.webp"; // done
 import about_vid from "./images/about_vid.mp4"; // done
 import about_vid1 from "./images/about_vid1.mp4"; // done
+import fishawy from "./images/fishawy.png"; // done
 import soft_drinks from "./images/soft_drinks.webp"; // done
 import juice from "./images/juice.webp"; // done
 import iced_americano from "./images/iced_americano.webp"; // done
@@ -161,6 +162,7 @@ export const images = {
   aboutHeader,
   about_vid,
   about_vid1,
+  fishawy,
   soft_drinks,
   juice,
   iced_americano,

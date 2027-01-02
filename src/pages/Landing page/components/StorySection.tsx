@@ -12,7 +12,7 @@ import RevealText from "../../../shared/motion/RevealText";
 const chapters = [
   { k: "story1", img: images.discover, sign: false },
   { k: "story2", img: images.turkish_coffe_s, sign: false },
-  { k: "story3", img: images.fishawySign, sign: true },
+  { k: "story3", img: images.fishawy, sign: true },
 ];
 
 function Star() {
@@ -73,7 +73,7 @@ export default function StorySection() {
               className={`flex justify-center ${i % 2 ? "lg:order-2" : ""}`}
             >
               <div
-                className={`relative w-[78%] max-w-[360px] aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-3xl border-[3px] border-[#C9A15B] p-2 shadow-2xl ${
+                className={`relative w-[78%] max-w-[360px] aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-3xl border-[3px] border-[#C9A15B] shadow-2xl ${
                   c.sign ? "bg-[#2A1810]" : "bg-[#F2E6D0] dark:bg-[#3A2218]"
                 }`}
               >
@@ -83,7 +83,7 @@ export default function StorySection() {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className={`relative w-full h-full rounded-t-[999px] rounded-b-2xl ${c.sign ? "object-contain p-3" : "object-cover"}`}
+                  className={`relative w-full h-full rounded-t-[999px] rounded-b-2xl ${c.sign ? "object-cover " : "object-cover"}`}
                 />
               </div>
             </motion.div>
